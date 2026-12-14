@@ -1,0 +1,86 @@
+% Yerim-led Results Section 4.1 draft.
+\subsection{Scan Geometry and Spectral Structure}
+\label{sec:scan_geometry}
+
+The scan orders create sharply different one-dimensional signals even though
+they contain exactly the same pixels (Table~\ref{tab:scan_geometry}).  Random
+has by far the largest mean move (7.172 pixels) and adjacent brightness change
+(0.2879), confirming that it destroys most local neighborhoods.  Snake and
+Spiral use only unit moves.  Raster and Column have the same mean geometric
+move (1.803) because both contain 13 long axis-aligned wrap transitions, but
+their brightness differences differ (0.0959 versus 0.0729).  Thus path
+distance alone does not determine continuity of the serialized signal; image
+orientation and content statistics also matter.
+
+\begin{table}[t]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}lrrrl@{}}
+    \toprule
+    Scan & $\bar d$ & $\bar b$ & PSD bin & Path structure \\
+    \midrule
+    Raster       & 1.803 & 0.0959 & 14 & row wrap / 14 \\
+    Snake        & 1.000 & 0.0941 & 14 & direction / 28 \\
+    Column       & 1.803 & 0.0729 & 1  & column wrap / 14 \\
+    Random       & 7.172 & 0.2879 & 14$^{*}$ & none \\
+    Blockwise    & 1.564 & 0.1088 & 7  & block motif / 28 \\
+    Spiral (out) & 1.000 & 0.0720 & 1  & no fixed period \\
+    \bottomrule
+  \end{tabular}
+  \caption{Scan statistics on all 60,000 official training images.
+  $\bar d$ is mean coordinate movement in pixels and $\bar b$ is mean
+  adjacent brightness change.  The PSD uses a rectangular window and excludes
+  DC when selecting its maximum. $^{*}$Random's nominal maximum is weak and
+  does not establish a clear 14-token periodicity.}
+  \label{tab:scan_geometry}
+\end{table}
+
+Raster and Snake both have their largest non-DC PSD component at bin 14,
+corresponding to a 14-token period.  This component is consistent with
+serializing 14-pixel rows, but it should not be confused with Snake's path
+direction pattern: horizontal direction alternates, so the full directional
+pattern repeats every 28 tokens.  Blockwise instead peaks at bin 7, also a
+28-token signal period.  Column and Spiral are dominated by bin 1, indicating
+a broad lowest-frequency trend rather than a short repeated motif.  Random's
+PSD is much flatter; its fundamental prominence is only 2.8, compared with
+213 for Raster and 99 for Snake.  Consequently, a dominant-bin label alone
+does not measure periodicity strength (Fig.~\ref{fig:periodicity_strength}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{phase2_t5/figures/F4_periodicity_strength.png}
+  \caption{Sequence-domain spectral structure.  Raster and Snake concentrate
+  substantial power at period-14 harmonics, whereas Random's nominal bin-14
+  maximum is weak.  The rectangular-window result is the report protocol;
+  Hann is shown only as a sensitivity check.}
+  \label{fig:periodicity_strength}
+\end{figure}
+
+Raster--Snake boundary analysis provides an important counterexample to a
+purely geometric explanation (Fig.~\ref{fig:raster_snake_boundary}).  Raster's
+row-boundary transition spans 13.038 pixels, whereas Snake's is a one-pixel
+vertical step.  Nevertheless, mean brightness change at these boundaries is
+only 0.0540 for Raster and 0.0269 for Snake, both below the shared within-row
+value of 0.0989.  Fashion-MNIST objects are usually centered on a dark
+background, so Raster often connects one dark row margin to another even
+across a long geometric jump.  Snake removes the geometric discontinuity, but
+the overall brightness statistic changes only from 0.0959 to 0.0941.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{phase2_t5/figures/F3_row_boundary.png}
+  \caption{Raster row-wrap transitions are geometrically long but have smaller
+  brightness differences than within-row transitions because Fashion-MNIST
+  margins are usually dark.}
+  \label{fig:raster_snake_boundary}
+\end{figure}
+
+These results support the geometric and spectral parts of H1: Snake removes
+Raster's row-wrap jumps while preserving the bin-14 pixel component.  They
+also refine the hypothesis by showing that a large coordinate jump need not
+produce a large signal discontinuity.  Geometry and PSD are therefore useful
+diagnostics and correlates of performance, not complete causal explanations.
+
+% Optional qualitative figure for the appendix:
+% \includegraphics[width=\linewidth]{phase2_t5/figures/F1_scan_paths.png}
