@@ -1,0 +1,42 @@
+% Yerim's assigned Introduction draft.
+\section{Introduction}
+\label{sec:introduction}
+
+Mamba processes an image only after the two-dimensional grid has been
+serialized into a one-dimensional token sequence.  This serialization is not
+innocent: two pixels that are neighbors in the image may be far apart in the
+sequence, while a scan boundary may make distant pixels consecutive.  The
+resulting sequence can therefore contain periodicity and discontinuities
+created by the scan rather than by the visual object.  Since Mamba combines a
+short causal convolution with a directional state-space recurrence, changing
+the scan changes both the local input neighborhoods and the order in which
+information reaches the recurrent state.  We ask: \emph{how does scan geometry
+create sequence-domain spectral structure, and when does that structure help
+explain classification performance?}
+
+We study anti-aliased 14$\times$14 Fashion-MNIST images represented as
+196-token pixel sequences.  Raster, Snake, Column, and a fixed Random
+permutation provide controlled baselines, while Blockwise and Spiral orders
+provide structured alternatives.  We characterize each scan using the
+Euclidean displacement between consecutive pixels, the absolute brightness
+difference between consecutive tokens, and the power spectral density (PSD)
+along scan index.  Frequency is measured in cycles per token and has no
+physical temporal interpretation.  We then relate these diagnostics to
+three-seed Mamba and CNN results and to the causal-convolution ablation.
+
+\paragraph{Pre-stated hypotheses and falsification criteria.}
+\textbf{H1 (boundary and periodicity).} Snake scanning should remove Raster's
+long row-wrap jumps while preserving a strong 14-token row-related component
+in the pixel-sequence PSD.  Because horizontal direction alternates by row,
+its geometric direction pattern should repeat over 28 rather than 14 tokens.
+H1 would be refuted if Raster and Snake had indistinguishable transition
+geometry or if their shared row structure did not appear in the spectrum.
+\textbf{H2 (locality and performance).} Under matched training, Snake Mamba
+should outperform the fixed Random control because it preserves local image
+neighborhoods, whereas Random makes most consecutive tokens spatially
+distant.  We regard H2 as unsupported if the Snake--Random accuracy or
+macro-F1 gap is no larger than seed-to-seed variation, or if Random performs
+at least as well.  Finally, reversing a spiral is a diagnostic
+counterexample: the two sequences have the same Fourier magnitude, yet a
+causal model may perform differently because PSD discards direction and
+phase.  This control tests the limits of a spectrum-only explanation.

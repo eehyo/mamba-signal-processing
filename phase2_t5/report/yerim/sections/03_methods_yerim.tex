@@ -1,0 +1,51 @@
+% Yerim's assigned part of Methods.
+\subsection{Image Preprocessing and Scan Analysis}
+\label{sec:scan_methods}
+
+\paragraph{Data and preprocessing.}
+We used Fashion-MNIST grayscale images.  Each 28$\times$28 uint8 image was
+converted to floating point in $[0,1]$ and downsampled to 14$\times$14 with
+the shared anti-aliased procedure.  The separable filter uses weights
+$[1,3,3,1]/8$ along both axes, with boundary-weight normalization, before
+sampling every second pixel.  This yields a 196-token sequence.  To match the
+presentation protocol, the descriptive geometric and spectral analyses use
+all 60,000 official training images.  This analysis does not read the
+official test set and is not used to select a checkpoint or hyperparameter;
+classification model selection uses the separate fixed validation split.
+
+\paragraph{Scan definitions.}
+Raster visits each row left-to-right and then wraps to the first column of the
+next row.  Snake alternates direction by row, eliminating the wrap jump.
+Column is the transpose of Raster.  Random is one fixed PCG64 permutation with
+seed 42 shared across images and splits.  Blockwise visits pixels within
+2$\times$2 blocks before moving to the next block.  Spiral begins near the
+center and expands outward using unit horizontal or vertical moves.  Every
+scan is a permutation of the same 196 pixels, so it changes order but not
+image content.
+
+\paragraph{Geometry and brightness metrics.}
+Let $p_t\in\mathbb{Z}^2$ denote the coordinate visited at token $t$, and let
+$x_t$ be its normalized brightness.  We measure path locality and signal
+discontinuity as
+\begin{equation}
+  \bar d=\frac{1}{L-1}\sum_{t=1}^{L-1}
+  \lVert p_{t+1}-p_t\rVert_2,
+  \qquad
+  \bar b=\frac{1}{L-1}\sum_{t=1}^{L-1}|x_{t+1}-x_t|.
+  \label{eq:scan_metrics}
+\end{equation}
+To isolate row boundaries, we compare transitions
+$t\in\{13,27,\ldots,181\}$ with all within-row transitions for Raster and
+Snake.  We also measure whether each four-token causal-convolution window
+contains a non-adjacent spatial move.
+
+\paragraph{Sequence-domain PSD.}
+For every image and scan, we remove the sequence mean and compute a one-sided
+rectangular-window periodogram of the 196-token sequence.  We average
+\emph{power}, not complex Fourier coefficients or magnitude, over images
+using the same normalization for every scan.  The bin spacing is $1/196$
+cycles/token.  The reported dominant bin is the largest mean-PSD bin after
+excluding DC.  A peak at bin $k$ corresponds to a nominal period of $196/k$
+tokens, but a maximum in a flat spectrum is not by itself evidence of strong
+periodicity.  We therefore also report the energy at period-14 harmonics and
+the prominence of the fundamental over neighboring bins.

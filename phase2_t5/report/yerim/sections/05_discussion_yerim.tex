@@ -1,0 +1,29 @@
+% Insert inside the team's shared Discussion section.
+\paragraph{What scan-domain PSD explains---and what it misses.}
+The scan-domain PSD detects repetition introduced or exposed by serialization:
+Raster and Snake retain a 14-token row component, Blockwise emphasizes a
+28-token motif, and Random spreads power more broadly.  This connects our
+experiment directly to frequency analysis, but it is not a complete
+explanation of model behavior.  First, PSD discards phase and direction;
+reversing a spiral preserves its Fourier magnitude exactly, but a causal
+Mamba receives informative pixels in the opposite order and can produce
+different predictions.  Second, geometric distance is not equivalent to
+signal discontinuity: Raster's 13-pixel row wrap often joins two dark margins
+and has a smaller brightness difference than ordinary within-row transitions.
+Third, the classifier is influenced not only by input periodicity but also by
+the depthwise causal convolution, input-dependent $B_t$ and $C_t$, selective
+step $\Delta_t$, gating, pooling, and the training distribution.
+
+The sampling-interval analogy for $\Delta$ is therefore limited in this image
+setting.  It remains useful as an \emph{internal per-token update interval},
+but it is not physical pixel spacing: one token step may move one pixel or
+many pixels in two dimensions, and direction changes along the path.  Hence
+neither $\Delta$ nor a single global rescaling can by itself correct
+nonuniform scan geometry.  We interpret PSD and path geometry as diagnostics
+of the sequence presented to the model rather than as a unique frequency
+response of Mamba.  A follow-up should compare PSD-matched orderings with
+different phase or direction and test a geometry-aware intervention such as
+$\mathtt{dt\_mult}_t=\lVert p_{t+1}-p_t\rVert_2$.  If distance-aware scaling
+fails while direction reversal still changes performance, the mismatch is
+evidence that ordering, convolution, $B_t/C_t$, and gating---not physical
+sampling distance alone---drive the result.
