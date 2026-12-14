@@ -1,0 +1,407 @@
+{
+  "checkpoints-extra/t5-cnn-validation/blockwise/seed_0/best.pt": {
+    "sha256": "240941592e3b4b0f355bf7eb69fa663febfd5b9a167fcb7d8fa1de8ce0637c37",
+    "size_bytes": 206897,
+    "versions": {
+      "python": "3.10.19",
+      "torch": "2.13.0+cu130",
+      "numpy": "2.2.6"
+    }
+  },
+  "checkpoints-extra/t5-cnn-validation/blockwise/seed_1/best.pt": {
+    "sha256": "1d9dd3e1af124b17b36b329db8a80270cb14fa5f8c7276ddf96c17a980087812",
+    "size_bytes": 206897,
+    "versions": {
+      "python": "3.10.19",
+      "torch": "2.13.0+cu130",
+      "numpy": "2.2.6"
+    }
+  },
+  "checkpoints-extra/t5-cnn-validation/blockwise/seed_2/best.pt": {
+    "sha256": "f147d02e7948b810bfeb3ad763d34ae4221281f3905be28803eee026c1aa2ea6",
+    "size_bytes": 206897,
+    "versions": {
+      "python": "3.10.19",
+      "torch": "2.13.0+cu130",
+      "numpy": "2.2.6"
+    }
+  },
+  "checkpoints-extra/t5-cnn-validation/column/seed_0/best.pt": {
+    "sha256": "799bb83272f27790d122ddfab29e32e95155fbf66ef7a7acf28cff158d40e0cb",
+    "size_bytes": 206897,
+    "versions": {
+      "python": "3.10.19",
+      "torch": "2.13.0+cu130",
+      "numpy": "2.2.6"
+    }
+  },
+  "checkpoints-extra/t5-cnn-validation/column/seed_1/best.pt": {
+    "sha256": "689261756052a64d4990d17c9c2c4f6ca785ae1a4e5006bc704f6254c84fdf6c",
+    "size_bytes": 206897,
+    "versions": {
+      "python": "3.10.19",
+      "torch": "2.13.0+cu130",
+      "numpy": "2.2.6"
+    }
+  },
+  "checkpoints-extra/t5-cnn-validation/column/seed_2/best.pt": {
+    "sha256": "ae61c138f8b3702c322c39cf740101cd6447d4895895d4bd23c98138cfeb648c",
+    "size_bytes": 206897,
+    "versions": {
+      "python": "3.10.19",
+      "torch": "2.13.0+cu130",
+      "numpy": "2.2.6"
+    }
+  },
+  "checkpoints-extra/t5-cnn-validation/random/seed_0/best.pt": {
+    "sha256": "8a2cc3ceec117d1897180ec61fb9a0e057e98f7076dadf53081f5ef18de736ea",
+    "size_bytes": 206897,
+    "versions": {
+      "python": "3.10.19",
+      "torch": "2.13.0+cu130",
+      "numpy": "2.2.6"
+    }
+  },
+  "checkpoints-extra/t5-cnn-validation/random/seed_1/best.pt": {
+    "sha256": "a6ce27753e9c9212833c2dd5b95e0f6183e863f21c3cc926f57658b2d08a036f",
+    "size_bytes": 206897,
+    "versions": {
+      "python": "3.10.19",
+      "torch": "2.13.0+cu130",
+      "numpy": "2.2.6"
+    }
+  },
+  "checkpoints-extra/t5-cnn-validation/random/seed_2/best.pt": {
+    "sha256": "921c144f9a359ac997ad32f88d98bc15d5c014c350417b5b5c1f6acb718730e6",
+    "size_bytes": 206897,
+    "versions": {
+      "python": "3.10.19",
+      "torch": "2.13.0+cu130",
+      "numpy": "2.2.6"
+    }
+  },
+  "checkpoints-extra/t5-cnn-validation/raster/seed_0/best.pt": {
+    "sha256": "4bee7f681251a4c4552f8da1d82059bbae4517c647d3a2d4040c99b5f4269150",
+    "size_bytes": 206897,
+    "versions": {
+      "python": "3.10.19",
+      "torch": "2.13.0+cu130",
+      "numpy": "2.2.6"
+    }
+  },
+  "checkpoints-extra/t5-cnn-validation/raster/seed_1/best.pt": {
+    "sha256": "86390127e17595ad39ed44a783271133d9944a8504ef204209583db94e3a2c9b",
+    "size_bytes": 206897,
+    "versions": {
+      "python": "3.10.19",
+      "torch": "2.13.0+cu130",
+      "numpy": "2.2.6"
+    }
+  },
+  "checkpoints-extra/t5-cnn-validation/raster/seed_2/best.pt": {
+    "sha256": "e550d78693c72499bcad7c763dbcec2dcc2675fca9d09e32d1f63e0e5e2c4450",
+    "size_bytes": 206897,
+    "versions": {
+      "python": "3.10.19",
+      "torch": "2.13.0+cu130",
+      "numpy": "2.2.6"
+    }
+  },
+  "checkpoints-extra/t5-cnn-validation/snake/seed_0/best.pt": {
+    "sha256": "b7e2140331e6b06832abb5c7e34cf3691ee1559f4de5c5c7ce0ab18f178d5132",
+    "size_bytes": 206897,
+    "versions": {
+      "python": "3.10.19",
+      "torch": "2.13.0+cu130",
+      "numpy": "2.2.6"
+    }
+  },
+  "checkpoints-extra/t5-cnn-validation/snake/seed_1/best.pt": {
+    "sha256": "da04c9145fc0562a4a15d1aebeebdb3b110ac6d1ddb60aaf894f14bc11b9c1ea",
+    "size_bytes": 206897,
+    "versions": {
+      "python": "3.10.19",
+      "torch": "2.13.0+cu130",
+      "numpy": "2.2.6"
+    }
+  },
+  "checkpoints-extra/t5-cnn-validation/snake/seed_2/best.pt": {
+    "sha256": "3188f1fa94c9f642886b382ceca8817391f78de7834d2b81453c2fa8207962c6",
+    "size_bytes": 206897,
+    "versions": {
+      "python": "3.10.19",
+      "torch": "2.13.0+cu130",
+      "numpy": "2.2.6"
+    }
+  },
+  "checkpoints-extra/t5-cnn-validation/spiral/seed_0/best.pt": {
+    "sha256": "043e8c0616e13208cc22f04793d06b669ee48d7ded98d2eced0496b5276fe3ac",
+    "size_bytes": 206897,
+    "versions": {
+      "python": "3.10.19",
+      "torch": "2.13.0+cu130",
+      "numpy": "2.2.6"
+    }
+  },
+  "checkpoints-extra/t5-cnn-validation/spiral/seed_1/best.pt": {
+    "sha256": "2382c6965541a147c17cf134b05b1d2057ebc1059ad8fdfdfe76fc153cf60c40",
+    "size_bytes": 206897,
+    "versions": {
+      "python": "3.10.19",
+      "torch": "2.13.0+cu130",
+      "numpy": "2.2.6"
+    }
+  },
+  "checkpoints-extra/t5-cnn-validation/spiral/seed_2/best.pt": {
+    "sha256": "d820646536b2a96b03b2bd793d8e06c55a1d589ed9f9fd131f3b1a229b407cc2",
+    "size_bytes": 206897,
+    "versions": {
+      "python": "3.10.19",
+      "torch": "2.13.0+cu130",
+      "numpy": "2.2.6"
+    }
+  },
+  "checkpoints-extra/t5-cnn-validation/spiral_inward/seed_0/best.pt": {
+    "sha256": "1aca10c2d70a36cb7e3ccbd0267bdd6ce2576793bd2aa2bf55f9eb85dc8a1c49",
+    "size_bytes": 206897,
+    "versions": {
+      "python": "3.10.19",
+      "torch": "2.13.0+cu130",
+      "numpy": "2.2.6"
+    }
+  },
+  "checkpoints-extra/t5-cnn-validation/spiral_inward/seed_1/best.pt": {
+    "sha256": "c8693194a9a68836fcdb7513f4a5216fdc250c7b4470df1a8e75410f56aede8b",
+    "size_bytes": 206897,
+    "versions": {
+      "python": "3.10.19",
+      "torch": "2.13.0+cu130",
+      "numpy": "2.2.6"
+    }
+  },
+  "checkpoints-extra/t5-cnn-validation/spiral_inward/seed_2/best.pt": {
+    "sha256": "29635e04da36994b6cdde3b5a239c39eee7cc66af541ed10d3dd60620151fb40",
+    "size_bytes": 206897,
+    "versions": {
+      "python": "3.10.19",
+      "torch": "2.13.0+cu130",
+      "numpy": "2.2.6"
+    }
+  },
+  "checkpoints-extra/t5-cnn-validation-e60/blockwise/seed_0/best.pt": {
+    "sha256": "5e6a31992cb6984cfe6195c8ad97a03993f5c2f992a22c33e343ad027d46c3c9",
+    "size_bytes": 206897,
+    "versions": {
+      "python": "3.10.19",
+      "torch": "2.13.0+cu130",
+      "numpy": "2.2.6"
+    }
+  },
+  "checkpoints-extra/t5-cnn-validation-e60/blockwise/seed_1/best.pt": {
+    "sha256": "fbcf0232565b4bcd49129620ff10e904c01021c3e0cf926ca1af77b6414fcb11",
+    "size_bytes": 206897,
+    "versions": {
+      "python": "3.10.19",
+      "torch": "2.13.0+cu130",
+      "numpy": "2.2.6"
+    }
+  },
+  "checkpoints-extra/t5-cnn-validation-e60/blockwise/seed_2/best.pt": {
+    "sha256": "582298835afe33eed8025ba74e20902545834446fe043863cd53cfcc73229796",
+    "size_bytes": 206897,
+    "versions": {
+      "python": "3.10.19",
+      "torch": "2.13.0+cu130",
+      "numpy": "2.2.6"
+    }
+  },
+  "checkpoints-extra/t5-cnn-validation-e60/random/seed_0/best.pt": {
+    "sha256": "a62ab452b0cbcf6953edbc9a24882c9212fe380dd6d223e18593570b59e4fcd5",
+    "size_bytes": 206897,
+    "versions": {
+      "python": "3.10.19",
+      "torch": "2.13.0+cu130",
+      "numpy": "2.2.6"
+    }
+  },
+  "checkpoints-extra/t5-cnn-validation-e60/random/seed_1/best.pt": {
+    "sha256": "a4d664911d71db0802dd333d8cb60b017d64843e47d5f42fbcbe82bdb9ccb618",
+    "size_bytes": 206897,
+    "versions": {
+      "python": "3.10.19",
+      "torch": "2.13.0+cu130",
+      "numpy": "2.2.6"
+    }
+  },
+  "checkpoints-extra/t5-cnn-validation-e60/random/seed_2/best.pt": {
+    "sha256": "be751b7f675bd473879116b3930ef8d24f9866d5447b368f1caf441dc01d98b8",
+    "size_bytes": 206897,
+    "versions": {
+      "python": "3.10.19",
+      "torch": "2.13.0+cu130",
+      "numpy": "2.2.6"
+    }
+  },
+  "checkpoints-extra/t5-cnn-validation-e60/raster/seed_0/best.pt": {
+    "sha256": "088e9345990fd0e951150808a416fa8f1009d612b2aabfa997acab7d011327c9",
+    "size_bytes": 206897,
+    "versions": {
+      "python": "3.10.19",
+      "torch": "2.13.0+cu130",
+      "numpy": "2.2.6"
+    }
+  },
+  "checkpoints-extra/t5-cnn-validation-e60/raster/seed_1/best.pt": {
+    "sha256": "3b0a9456f33cfbdb6bbad28686ea4a35131cff24ecaeb0f0a262315feec14cf0",
+    "size_bytes": 206897,
+    "versions": {
+      "python": "3.10.19",
+      "torch": "2.13.0+cu130",
+      "numpy": "2.2.6"
+    }
+  },
+  "checkpoints-extra/t5-cnn-validation-e60/raster/seed_2/best.pt": {
+    "sha256": "998436a139ff94f8780a6538db15ae3ea38ab08edd566b58afeea718010e4130",
+    "size_bytes": 206897,
+    "versions": {
+      "python": "3.10.19",
+      "torch": "2.13.0+cu130",
+      "numpy": "2.2.6"
+    }
+  },
+  "checkpoints-extra/t5-cnn-validation-e60/snake/seed_0/best.pt": {
+    "sha256": "b8f94d3bfc4bebdd83b0d0d3b63e8691845b8e16e6c6ce836e91e15045e4e3f8",
+    "size_bytes": 206897,
+    "versions": {
+      "python": "3.10.19",
+      "torch": "2.13.0+cu130",
+      "numpy": "2.2.6"
+    }
+  },
+  "checkpoints-extra/t5-cnn-validation-e60/snake/seed_1/best.pt": {
+    "sha256": "c36d355270fc128f202f274af07de3ed1dd7314a9d4778ba539ae4346dc16bd9",
+    "size_bytes": 206897,
+    "versions": {
+      "python": "3.10.19",
+      "torch": "2.13.0+cu130",
+      "numpy": "2.2.6"
+    }
+  },
+  "checkpoints-extra/t5-cnn-validation-e60/snake/seed_2/best.pt": {
+    "sha256": "d8853988fd2529c74c0590d17e6b363926eb0738998d645462fe2395e7eabd75",
+    "size_bytes": 206897,
+    "versions": {
+      "python": "3.10.19",
+      "torch": "2.13.0+cu130",
+      "numpy": "2.2.6"
+    }
+  },
+  "checkpoints-extra/t5-cnn-validation-e60/spiral/seed_0/best.pt": {
+    "sha256": "95e5eb758aa10ff340099de0918e88c2db66d94fa4181cd961a0f7b3704e9be1",
+    "size_bytes": 206897,
+    "versions": {
+      "python": "3.10.19",
+      "torch": "2.13.0+cu130",
+      "numpy": "2.2.6"
+    }
+  },
+  "checkpoints-extra/t5-cnn-validation-e60/spiral/seed_1/best.pt": {
+    "sha256": "28d085ca0910973f7241bd25ff698faa2978451bd09900e5cdac9f1b7e2e9e11",
+    "size_bytes": 206897,
+    "versions": {
+      "python": "3.10.19",
+      "torch": "2.13.0+cu130",
+      "numpy": "2.2.6"
+    }
+  },
+  "checkpoints-extra/t5-cnn-validation-e60/spiral/seed_2/best.pt": {
+    "sha256": "b3c77d19c4713cae597402d27e7dc7a5f40454141308744f6717cb312f8aedce",
+    "size_bytes": 206897,
+    "versions": {
+      "python": "3.10.19",
+      "torch": "2.13.0+cu130",
+      "numpy": "2.2.6"
+    }
+  },
+  "checkpoints-extra/t5-cnn-validation-e60/spiral_inward/seed_0/best.pt": {
+    "sha256": "ed9817a3945494ddc06a1a92003a02ec95222504e23349eb542a6a73d7e4a0a8",
+    "size_bytes": 206961,
+    "versions": {
+      "python": "3.10.19",
+      "torch": "2.13.0+cu130",
+      "numpy": "2.2.6"
+    }
+  },
+  "checkpoints-extra/t5-cnn-validation-e60/spiral_inward/seed_1/best.pt": {
+    "sha256": "7ead5a1b21aa6079e26eaf2381a8b2e9b5047087adc5e0e69697cad2cbf471f8",
+    "size_bytes": 206961,
+    "versions": {
+      "python": "3.10.19",
+      "torch": "2.13.0+cu130",
+      "numpy": "2.2.6"
+    }
+  },
+  "checkpoints-extra/t5-cnn-validation-e60/spiral_inward/seed_2/best.pt": {
+    "sha256": "65922d0283de4c10d560bbf3effd59a0d06b78c6ef12eb20d9e5661edba24690",
+    "size_bytes": 206961,
+    "versions": {
+      "python": "3.10.19",
+      "torch": "2.13.0+cu130",
+      "numpy": "2.2.6"
+    }
+  },
+  "checkpoints-extra/t5-mamba-validation-column/column_seed0/seed_0/best.pt": {
+    "sha256": "4a30203d0a91ec32ad15c5d22475531c572a90e64af59a2edcc8e7bc5e69ce0d",
+    "size_bytes": 270191,
+    "versions": {
+      "python": "3.10.19",
+      "torch": "2.13.0+cu130",
+      "numpy": "2.2.6"
+    }
+  },
+  "checkpoints-extra/t5-mamba-validation-column/column_seed1/seed_1/best.pt": {
+    "sha256": "2bd06264a5ede25e760adc08b47c8656b543c0dbb8666bb38b5c5a699c684a43",
+    "size_bytes": 270191,
+    "versions": {
+      "python": "3.10.19",
+      "torch": "2.13.0+cu130",
+      "numpy": "2.2.6"
+    }
+  },
+  "checkpoints-extra/t5-mamba-validation-column/column_seed2/seed_2/best.pt": {
+    "sha256": "45f3ad3a484d51f4173d3ac42db23f4e8bb33bf28f6c738132e479597a77e3d5",
+    "size_bytes": 270191,
+    "versions": {
+      "python": "3.10.19",
+      "torch": "2.13.0+cu130",
+      "numpy": "2.2.6"
+    }
+  },
+  "checkpoints-extra/t5-mamba-validation-extra/spiral_inward_seed0/seed_0/best.pt": {
+    "sha256": "136cf89a5c331ea490e8fbe202965fee4ac4a3ac4e1bc819fe48dc6011135116",
+    "size_bytes": 270191,
+    "versions": {
+      "python": "3.10.19",
+      "torch": "2.13.0+cu130",
+      "numpy": "2.2.6"
+    }
+  },
+  "checkpoints-extra/t5-mamba-validation-extra/spiral_inward_seed1/seed_1/best.pt": {
+    "sha256": "561aebaae3b5747ab367ed034d46850aabd0634073c9801490a2cedd39e5b4bd",
+    "size_bytes": 270191,
+    "versions": {
+      "python": "3.10.19",
+      "torch": "2.13.0+cu130",
+      "numpy": "2.2.6"
+    }
+  },
+  "checkpoints-extra/t5-mamba-validation-extra/spiral_inward_seed2/seed_2/best.pt": {
+    "sha256": "7ebbf876a729f2814537e86aa97603ab05429c9019dae8c3277e4140d15fcdcf",
+    "size_bytes": 270191,
+    "versions": {
+      "python": "3.10.19",
+      "torch": "2.13.0+cu130",
+      "numpy": "2.2.6"
+    }
+  }
+}
