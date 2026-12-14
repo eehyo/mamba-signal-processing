@@ -15,9 +15,7 @@ Use a CUDA-enabled PyTorch installation for the optional training commands.
 ## 1. Row-boundary analysis
 
 Run Yerim's [scan reproduction commands](report/yerim/README.md) through
-`t5_local_analysis.py` to regenerate `row_boundary.csv`. The analysis compares
-13 row crossings with 182 within-row steps per image. Its brightness
-measurements use anti-aliased 14×14 images scaled to [0, 1].
+`t5_local_analysis.py` to regenerate `row_boundary.csv`.
 
 ## 2. Reproduce the test results from frozen checkpoints
 
@@ -35,15 +33,10 @@ python phase2_t5/results/mamba-final-test/evaluate_part04.py \
   --workers 2
 ```
 
-For each scan and width, report mean and sample standard deviation over model
-seeds 0, 1 and 2. Compute width-4 minus width-1 macro-F1 and Snake minus Random
-within seed before averaging and rounding. For the Shirt example, use class 6
-and the Shirt-to-Pullover cell `confusion_matrix[6][2]`, with true labels as
-rows. For the RMS figure, use the width-four entries in `relative_rms_change_pct`.
-The evaluator keeps the first block's filter fixed and replaces the three
-preceding projected tokens with copies of the current projected token. It
-measures pre-activation output change at the 193 positions with full context.
-See the [Part 04 evaluation protocol](results/mamba-final-test/PROTOCOL.md).
+The JSON includes seed-level scores and summaries. Compute width and scan
+differences within seed before averaging. The evaluation protocol defines the
+Shirt-to-Pullover count and first-block RMS calculation.
+[Part 04 evaluation protocol](results/mamba-final-test/PROTOCOL.md)
 
 Regenerate the boundary, RMS, test-performance, seed-gap and Shirt-F1 figures
 from the saved results with Matplotlib.
@@ -88,8 +81,7 @@ from the [width-four](results/mamba-validation/combined_validation.json) and
 [width-one](results/mamba-validation-dconv1/combined_validation.json) validation
 results. Pair the two widths by permutation and model seed. The observed mean
 validation drops were 4.39, 4.30 and 5.16 percentage points for permutation
-seeds 42, 43 and 44. All nine paired comparisons showed a drop. Permutations
-43 and 44 were evaluated on validation data.
+seeds 42, 43 and 44. All nine paired comparisons showed a drop.
 
 Recompute the three mean drops directly from the archived validation scores.
 
@@ -112,11 +104,7 @@ PY
 
 ## Reproduction check
 
-- Re-evaluated all 30 checkpoints on CPU with 12 workers. The new
-  `combined_test.json` was byte-for-byte identical to the archived result.
-- Regenerated the row-boundary CSV and the five figures above. The CSV
-  matched the archived file, and all five figures matched pixel for pixel.
-- Recomputed the validation drops from the archived scores and checked all
-  12 additional runs against their 20-epoch training histories. A one-epoch
-  CUDA smoke run with 1,000 training images, permutation seed 43, and width
-  one produced a checkpoint and metrics for the full validation set.
+- CPU re-evaluation of all 30 checkpoints produced a byte-identical test JSON.
+- The regenerated row-boundary CSV and all five figures matched the saved versions.
+- The validation summary matched the 12 additional runs' training histories.
+  A short CUDA run verified the retraining command.
