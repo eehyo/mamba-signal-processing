@@ -4,6 +4,7 @@ T1  Mamba test macro-F1 per scan + same-seed difference vs Raster
 T2  Mamba vs 1D CNN: same-seed difference vs Raster on the test set
 T3  Mamba error analysis on the test set: Raster confusion matrix + per-class F1 change vs Raster
 T4  Spiral direction: the two paths and the same-seed test macro-F1, outward vs inward
+T5  Why inward may help: what each direction reads first on real test images, and per-class F1 (in − out)
 Column is included automatically once its test results exist.
 """
 import argparse
@@ -15,6 +16,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 import t5_plot_style as st
+from t5_preprocess import downsample, read_images
 from t5_scan import scan_indices
 
 T5 = Path(__file__).resolve().parent.parent / "phase2_t5"
@@ -173,10 +175,65 @@ def t4(runs, out):
     st.save(fig, out / "T4_spiral_direction_test.png")
 
 
+def t5(runs, out, data_root):
+    """Real test images: pixels read in the first third of the sequence, inward vs outward; per-class F1 change."""
+    import gzip
+    images = downsample(read_images(data_root, "test"))
+    with gzip.open(data_root / "t10k-labels-idx1-ubyte.gz", "rb") as f:
+        labels = np.frombuffer(f.read()[8:], dtype=np.uint8)
+    third = 66  # tokens 0-65, same split as results/train-local/visit_order_segments.csv
+    first = {}
+    for s in ("spiral_inward", "spiral"):
+        mask = np.zeros(196, bool)
+        mask[np.asarray(scan_indices(st.SCAN_CONDITION[s]))[:third]] = True
+        first[s] = mask.reshape(14, 14)
+    show = [0, 2, 6]  # T-shirt/top, Pullover, Shirt
+    fig = plt.figure(figsize=(12, 4.3))
+    gs = fig.add_gridspec(2, 4, width_ratios=[0.45, 1, 1, 1], wspace=0.08, hspace=0.16,
+                          left=0.0, right=0.5, top=0.86, bottom=0.07)
+    for r, (s, name) in enumerate((("spiral_inward", "Spiral (in)\nborder first"), ("spiral", "Spiral (out)\ncentre first"))):
+        lab = fig.add_subplot(gs[r, 0])
+        lab.axis("off")
+        lab.text(1, 0.5, name, ha="right", va="center", fontsize=10, fontweight="bold",
+                 color=st.SCAN_COLORS[s])
+        for c, cls in enumerate(show):
+            img = images[np.flatnonzero(labels == cls)[0]]
+            share = np.mean([(x * first[s]).sum() / x.sum() for x in images[labels == cls]]) * 100
+            ax = fig.add_subplot(gs[r, c + 1])
+            ax.imshow(img, cmap="gray_r", vmin=0, vmax=1)
+            ax.imshow(np.where(first[s], np.nan, 0.0).astype(float), cmap="Greys", vmin=0, vmax=1, alpha=0.75)
+            ax.contour(first[s], levels=[0.5], colors=[st.SCAN_COLORS[s]], linewidths=1.6)
+            ax.set_xticks([]), ax.set_yticks([])
+            ax.set_xlabel(f"{share:.0f}% of garment ink", fontsize=8.5, labelpad=2)
+            if r == 0:
+                ax.set_title(st.CLASS_NAMES[cls], fontsize=10)
+    fig.text(0.27, 0.985, "Read in the first third (66 of 196 tokens), real test images (faded = read later)",
+             ha="center", va="top", fontsize=11, fontweight="bold")
+    ax = fig.add_axes([0.63, 0.12, 0.36, 0.74])
+    y = np.arange(10)
+    for j, g in enumerate(("mamba", "cnn")):
+        o, i_ = runs[(g, "spiral")], runs[(g, "spiral_inward")]
+        d = np.array([per_class_f1(i_[k]["confusion_matrix"]) - per_class_f1(o[k]["confusion_matrix"])
+                      for k in sorted(o)]) * 100
+        yy = y + (j - 0.5) * 0.36
+        ax.barh(yy, d.mean(0), height=0.32, color=MC[g], alpha=0.35, label=ML[g])
+        for k in range(len(d)):
+            ax.scatter(d[k], yy, s=10, color=MC[g], zorder=3)
+    ax.axvline(0, color="0.3", lw=1)
+    ax.set_yticks(y, st.CLASS_NAMES, fontsize=9)
+    ax.invert_yaxis()
+    ax.set_xlabel("test F1, Spiral (in) minus Spiral (out) (%p, dots = seeds)")
+    ax.set_title("Which classes gain from reading inward", fontsize=11)
+    ax.legend(loc="upper left", frameon=False, fontsize=9)
+    ax.grid(axis="x", color="0.9")
+    st.save(fig, out / "T5_inward_hypothesis_test.png")
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--runs", type=Path, default=T5 / "outputs/t5-test")
     p.add_argument("--out", type=Path, default=T5 / "figures/test")
+    p.add_argument("--data_root", type=Path, default=T5 / "data/FashionMNIST/raw")
     args = p.parse_args()
     st.setup()
     runs = load(args.runs)
@@ -184,6 +241,7 @@ def main():
     t2(runs, args.out)
     t3(runs, args.out)
     t4(runs, args.out)
+    t5(runs, args.out, args.data_root)
     print("wrote", sorted(x.name for x in args.out.glob("*.png")))
 
 
