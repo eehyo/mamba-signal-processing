@@ -81,6 +81,6 @@ $PY t5_test_figures.py                      # 그림: figures/test/T1–T5
 
 - `checkpoints-extra/`의 체크포인트 39개가 [FINAL_PROTOCOL.md](FINAL_PROTOCOL.md) 부록의 SHA-256과 일치한다.
 - `import_t5_checkpoints.py`: 공개 Mamba 체크포인트 15개의 해시와 검증 점수가 일치한다.
-- 체크포인트 2개(Mamba Raster seed 0, CNN Spiral inward seed 1)를 `evaluate.py --split test`로 다시 평가하면, 파일 경로를 빼고 저장된 결과와 모든 값이 같다.
-- `t5_test_summary.py`를 다시 실행하면 `results/model-test/`의 7개 파일이 바이트 단위로 같게 나온다.
+- 이 브랜치를 새로 클론하고 3단계의 체크포인트 복사, (a), (e)를 실행했다. 체크포인트 75개를 모두 다시 평가했고, `results/model-test/`의 7개 파일이 커밋된 것과 바이트 단위로 같았다.
+- 같은 실행에서 `figures/test/` 그림 5개 중 T2–T5는 픽셀까지 같았다. T1은 픽셀 0.02%가 달랐는데, 원본은 Matplotlib 3.10.9, 재생성은 3.10.3으로 그려서 생긴 글자 렌더링 차이로 보인다.
 - (c)의 재학습은 다시 돌리지 않았다. `train.py`는 seed를 고정하고 결정적 연산을 켜지만(`warn_only=True`), torch 버전이나 GPU가 다르면 재학습한 체크포인트의 수치가 조금 다를 수 있다. 공개 체크포인트를 쓰면 이 차이가 생기지 않는다.

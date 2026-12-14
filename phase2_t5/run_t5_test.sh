@@ -15,8 +15,10 @@ mkdir -p "$out"
 list="$out/checkpoints.txt"
 : > "$list"
 add() {  # group scan seed checkpoint
-  # finished runs only: validation.json is written after a seed's last epoch
-  if [[ -f "$4" && -f "$(dirname "$4")/validation.json" ]]; then echo "$1 $2 $3 $4" >> "$list"; fi
+  # finished runs only: validation.json is written after a seed's last epoch.
+  # Published checkpoints (checkpoints/, checkpoints-dconv1/) are finished and ship without it.
+  if [[ -f "$4" && ( "$4" == "$root"/checkpoints/* || "$4" == "$root"/checkpoints-dconv1/* \
+        || -f "$(dirname "$4")/validation.json" ) ]]; then echo "$1 $2 $3 $4" >> "$list"; fi
 }
 for seed in 0 1 2; do
   for scan in raster snake random blockwise spiral; do
